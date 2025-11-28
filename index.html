@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ajox-hawi Food — Fresh & Authentic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <style>
+    :root{
+      --bg: #1f242d;
+      --card: #111217;
+      --muted: #cfcfcf;
+      --accent: #fac031;
+      --white: #ffffff;
+      --radius: 12px;
+      --max-width: 1200px;
+      --gap: 1.25rem;
+      --nav-height: 76px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      scroll-behavior:smooth;
+    }
+
+    a{color:inherit}
+
+    img{
+      display:block;
+      max-width:100%;
+      height:auto
+    }
+
+    header{
+      position:fixed;
+      inset:0 0 auto 0;
+      height:var(--nav-height);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 6%;
+      background:transparent;
+      z-index:1200;
+    }
+
+    .brand{
+      display:flex;
+      gap:0.75rem;
+      align-items:center;
+    }
+    .brand img{
+      width:56px;
+      height:56px;border-radius:8px;
+      object-fit:cover;
+    }
+    .brand h1{
+      font-size:1.25rem;
+      margin:0;
+      color:var(--accent);
+      font-weight:700;
+      letter-spacing:0.6px;
+    }
+
+    #nav-toggle{display:none}
+    .menu-toggle{
+      display:none;
+      font-size:1.35rem;
+      color:var(--white);
+      background:transparent;
+      border:none;
+      cursor:pointer;
+      padding:8px;
+    }
+
+    nav.primary{
+      display:flex;
+      gap:28px;
+      align-items:center;
+      margin-left:auto;
+    }
+    nav.primary a{
+      text-decoration:none;
+      color:var(--white);
+      font-weight:500;
+      font-size:0.98rem;
+      padding:8px 4px;
+      position:relative;
+    }
+    nav.primary a::after{
+      content:"";
+      height:2px;
+      width:0;
+      background:var(--accent);
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      transition:width .22s ease;
+    }
+    nav.primary a:hover::after, nav.primary a.active::after{
+      width:100%
+    }
+    nav.icons{display:flex;gap:12px;margin-left:12px}
+    nav.icons i{
+      color:var(--white);
+      font-size:1.05rem;
+      opacity:.95;
+    }
+
+    
+    @media(max-width:900px){
+      .menu-toggle{display:inline-flex}
+      nav.primary{
+        position:fixed;
+        right:-110%;
+        top:var(--nav-height);
+        width:64%;
+        height:calc(100vh - var(--nav-height));
+        padding:30px 16px;
+        background:var(--bg);
+        flex-direction:column;
+        gap:18px;
+        transition:right .28s ease;
+        box-shadow: -10px 0 30px rgba(0,0,0,.5);
+      }
+      #nav-toggle:checked + label + nav.primary{ right:0 }
+      nav.icons{display:none}
+    }
+
+    
+    main{
+      padding-top:calc(var(--nav-height) + 28px)
+    }
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:0 6%;
+    }
+
+    .hero{
+      min-height: calc(100vh - var(--nav-height) - 28px);
+      display:flex;
+      gap:3rem;
+      align-items:center;
+      justify-content:space-between;
+      padding:48px 0;
+    }
+
+    .hero .left{
+      flex:1;
+      min-width:260px;
+    }
+    .eyebrow{
+      color:var(--accent);
+      font-weight:600;
+      margin-bottom:12px;
+    }
+    .hero h2{
+      font-size: clamp(2rem, 3.6vw, 3.25rem);
+      margin:0 0 12px 0;
+      line-height:1.05;
+    }
+    .hero h2 span{
+      color:var(--accent);
+      display:inline-block;
+      margin-left:6px
+    }
+    .hero p{color:var(--muted);
+      max-width:60ch;
+      margin:0 0 18px
+    }
+
+    .cta-row{display:flex;
+      gap:12px;
+      align-items:center
+    }
+    .btn{
+      background:var(--accent);
+      color:#111;
+      border-radius:999px;
+      padding:10px 18px;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow:0 6px 18px rgba(250,192,49,.14);
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--white);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .hero .right{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .hero-visual{
+      width:min(520px,90%);
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.06);
+      box-shadow: 0 18px 50px rgba(0,0,0,.6);
+    }
+    .hero-visual img{
+      width:100%;
+      height:420px;
+      object-fit:cover;
+      display:block;
+      filter:saturate(1.02);
+    }
+
+    .about{
+      padding:40px 0 12px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:28px;
+      align-items:center;
+      margin-top:20px;
+    }
+    .about .about-image img{
+      width:100%;
+      max-width:520px;
+      border-radius:14px;
+      object-fit:cover;
+      box-shadow:0 18px 50px rgba(0,0,0,.6);
+    }
+    .about h3{
+      font-size:1.6rem;
+      margin:0 0 10px;
+      color:var(--white);
+    }
+    .about h2{
+      font-size:2.25rem;
+      margin:0 0 16px;
+      color:var(--white)
+    }
+    .about p{
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .menu{
+      padding:40px 0 24px;
+    }
+    .section-title{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      margin-bottom:26px;
+    }
+    .section-title h2{
+      font-size:2.4rem;
+      margin:0
+    }
+    .section-title h2 span{
+      color:var(--accent);
+      margin-left:8px;
+    }
+    .cards{
+      display:grid;
+      gap:22px;
+      grid-template-columns:repeat(3,1fr);
+      align-items:start;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      overflow:visible;
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      box-shadow: 0 6px 20px rgba(0,0,0,.45);
+      transition:transform .22s ease, box-shadow .22s ease;
+    }
+    .card:hover{ 
+      transform:translateY(-8px); 
+      box-shadow:0 26px 50px rgba(0,0,0,.6);
+     }
+    .card .media{ 
+      width:100%; 
+      border-radius:10px; 
+      overflow:hidden;
+     }
+    .card .media img{ 
+      width:100%; 
+      height:220px; 
+      object-fit:cover; 
+      transition:transform .35s ease;
+     }
+    .card:hover .media img{ 
+      transform:scale(1.06);
+     }
+    .card h3{ 
+      color:var(--accent); 
+      margin:12px 0 8px; 
+      font-size:1.1rem;
+     }
+    .card p{ 
+      color:var(--muted); 
+      font-size:0.95rem;
+       margin:0 0 10px;
+       min-height:48px;
+     }
+    .card .price{ 
+      font-weight:700; 
+      margin-bottom:10px;
+     }
+    .card .meta{ 
+      color:var(--accent);
+       margin-bottom:12px;
+       }
+
+    .card .fav{
+      position:relative;
+       width:46px;
+       height:46px;
+       border-radius:10px;
+       background:var(--white);
+       display:flex;
+       align-items:center;
+       justify-content:center;
+      margin-left:auto;
+      margin-bottom:-40px;
+      margin-right:12px;
+      transform:translateY(-6px); 
+      box-shadow: 0 6px 18px rgba(0,0,0,.35);
+    }
+    .fav i{
+       color:#111; 
+       font-size:20px;
+       }
+
+    .reviews{ 
+      padding:48px 0
+     }
+    .review-grid{ 
+      display:grid; 
+      grid-template-columns:repeat(2,1fr);
+       gap:20px; 
+       align-items:start;
+       }
+    .review-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px;
+      border-radius:12px;
+      text-align:center;
+      box-shadow:0 8px 30px rgba(0,0,0,.5);
+    }
+    .review-card img{ 
+      width:110px;
+      height:110px;
+      border-radius:999px;
+      object-fit:cover;
+      margin:0 auto 10px;
+      border:4px solid rgba(250,192,49,0.12) 
+    }
+    .review-card h4{
+      margin:6px 0 6px;
+      color:var(--white);
+    }
+    .stars{ color: #ffd36b;
+      margin-bottom:8px
+     }
+    .review-card p{ color:var(--muted); 
+      font-size:0.95rem;
+      line-height:1.6;
+     }
+
+    .order{ 
+      padding:48px 0; 
+      margin-bottom:64px;
+       display:flex; 
+       gap:28px; 
+       align-items:center; 
+       justify-content:space-between
+       }
+    .order .order-image img{ 
+       width:520px;
+       border-radius:14px;
+        box-shadow:0 20px 50px rgba(0,0,0,.6); 
+        object-fit:cover;
+      }
+    .order .order-form{ 
+      background:transparent;
+      padding:18px; 
+      border-radius:12px; 
+      max-width:520px
+     }
+    .order .order-form label{ 
+      display:block;
+      font-size:0.9rem;
+      color:var(--muted); 
+      margin-bottom:6px;
+     }
+    .order .order-form input, .order .order-form textarea, .order .order-form select{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.06);
+      background:rgba(255,255,255,0.02);
+      color:var(--white);
+      margin-bottom:12px;
+      font-size:0.95rem;
+    }
+    .order .order-form .row{ 
+      display:grid; 
+      grid-template-columns:1fr 1fr; 
+      gap:10px;
+    }
+    .order .order-form .submit{ display:inline-block;
+       background:var(--accent); 
+       color:#111;
+       padding:10px 18px;
+       border-radius:999px;
+       text-decoration:none;
+       font-weight:700;
+       }
+
+    footer{ 
+      padding:36px 0;
+      border-top:1px solid rgba(255,255,255,0.03);
+      color:var(--muted);
+      text-align:center;
+     }
+
+    @media (max-width:1100px){
+      .cards{
+        grid-template-columns:repeat(2,1fr);
+      }
+      .review-grid{grid-template-columns:repeat(2,1fr);
+      }
+      .about{
+        grid-template-columns:1fr;
+      }
+      .order{
+        flex-direction:column;
+      }
+      .order .order-image img{
+        width:100%;
+        max-width:520px;
+      }
+    }
+
+    @media (max-width:700px){
+      header{
+        padding:0 4%;
+      }
+      .container{
+        padding:0 4%;
+      }
+      .hero{
+        flex-direction:column; 
+        text-align:center;
+      }
+      .hero-visual img{
+        height:340px;
+      }
+      .cards{
+        grid-template-columns:1fr;
+      }
+      .review-grid{
+        grid-template-columns:1fr;
+      }
+      .menu-toggle{
+        display:inline-flex;
+      }
+      nav.icons{
+        display:none;
+      }
+      .brand h1{
+        font-size:1rem;
+      }
+      .menu-toggle{
+        background:transparent;
+        border:0;
+        color:var(--white);
+        font-size:1.25rem;
+      }
+      .order .order-image img{
+        width:100%;
+      }
+      .order .order-form .row{
+        grid-template-columns:1fr;
+      }
+    }
+    a:focus, button:focus, input:focus, textarea:focus 
+    { outline:3px solid rgba(250,192,49,0.14); 
+      outline-offset:2px;
+     }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.jpg" alt="Ajox-hawi logo" />
+      <h1>Ajox-hawi</h1>
+    </div>
+    <input id="nav-toggle" type="checkbox" />
+    <label for="nav-toggle" class="menu-toggle" aria-hidden="true"><i class="fa fa-bars"></i></label>
+
+    <nav class="primary" role="navigation" aria-label="Main navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#review">Review</a>
+      <a href="#order">Order</a>
+    </nav>
+
+    <nav class="icons" aria-hidden="true">
+      <i class="fa-solid fa-magnifying-glass" title="Search"></i>
+      <i class="fa-regular fa-heart" title="Favourites"></i>
+      <i class="fa-solid fa-cart-shopping" title="Cart"></i>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero" >
+          <div class="left">
+            <div class="eyebrow">Fresh • Local • Tasty</div>
+            <h2>Get Fresh <span>Food</span> <br>In an Easy Way</h2>
+            <p>Ajox-hawi brings you heart-warming, authentic dishes crafted with love. Seasonal ingredients, robust flavors, and quick delivery — all in one place.</p>
+            <div class="cta-row">
+              <a href="#menu" class="btn">View Menu</a>
+              <a href="#order" class="btn secondary">Order Now</a>
+            </div>
+          </div>
+
+          <div class="right">
+            <div class="hero-visual" aria-hidden="true">
+
+              <img src="food.jpg" alt="Delicious plated food" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container about">
+      <div class="about-image">
+        <img src="rice.jpg" alt="Chef preparing rice" loading="lazy">
+      </div>
+      <div class="about-text">
+        <h3>About Us</h3>
+        <h2><span>Why</span> Choose Us?</h2>
+        <p>
+          Welcome to Ajox-hawi Food — where flavor unites cultures. Inspired by our founder's cherished family recipes,
+          we launched in 2025 to celebrate authentic dishes from around the globe. Our menu blends time-honoured techniques
+          with locally-sourced ingredients, thoughtfully prepared by Chef Ajox and our dedicated team.
+        </p>
+        <p>
+          More than a restaurant, Ajox-hawi is a community hub that cares about sustainability, quality, and hospitality.
+          Every dish tells a story — come taste the passion and culture we bring to every plate.
+        </p>
+        <a class="btn" href="#order">Order Now</a>
+      </div>
+    </section>
+
+    <section id="menu" class="container menu">
+      <div class="section-title">
+        <h2>Our <span>Menu</span></h2>
+        <p style="color:var(--muted); margin-top:8px">A selection of crowd favorites — handcrafted and ready.</p>
+      </div>
+
+      <div class="cards" aria-live="polite">
+
+        <article class="card" aria-labelledby="card1-title">
+          <div class="media">
+            <img src="food.jpg" alt="Burger with fries" loading="lazy">
+          </div>
+          <div class="fav" aria-hidden="true">
+            <i class="fa-regular fa-heart"></i>
+          </div>
+          <h3 id="card1-title">Burger with fries </h3>
+          <p>Juicy grilled patty served with fresh lettuce, tomato, and crispy fries.</p>
+          <div class="price">$20.00
+          </div>
+          <div class="meta">
+            <i class="fa-solid fa-star"></i> 4.5
+          </div>
+          <a class="btn" href="#order">Order Now</a>
+        </article>
+
+        <article class="card" aria-labelledby="card2-title">
+          <div class="media"><img src="shawarma.jpg" alt="Shawarma wrap" loading="lazy"></div>
+          <div class="fav" aria-hidden="true"><i class="fa-regular fa-heart"></i></div>
+          <h3 id="card2-title">Shawarma</h3>
+          <p>Seasoned chicken wrapped in warm bread with garlic sauce and salad.</p>
+          <div class="price">$18.00</div>
+          <div class="meta"><i class="fa-solid fa-star"></i> 4.6</div>
+          <a class="btn" href="#order">Order Now</a>
+        </article>
+
+        <article class="card" aria-labelledby="card3-title">
+          <div class="media"><img src="pasta.jpg" alt="Creamy pasta dish" loading="lazy"></div>
+          <div class="fav" aria-hidden="true"><i class="fa-regular fa-heart"></i></div>
+          <h3 id="card3-title">Pasta</h3>
+          <p>Al dente pasta tossed in a rich, creamy sauce with fresh herbs.</p>
+          <div class="price">$16.00</div>
+          <div class="meta"><i class="fa-solid fa-star"></i> 4.4</div>
+          <a class="btn" href="#order">Order Now</a>
+        </article>
+
+
+        <article class="card" aria-labelledby="card4-title">
+          <div class="media"><img src="ofada rice.jpg" alt="Ofada rice served with sauce" loading="lazy"></div>
+          <div class="fav" aria-hidden="true"><i class="fa-regular fa-heart"></i></div>
+          <h3 id="card4-title">Ofada Rice</h3>
+          <p>Authentic Ofada rice served with spicy palm oil stew and plantain.</p>
+          <div class="price">$22.00</div>
+          <div class="meta"><i class="fa-solid fa-star"></i> 4.7</div>
+          <a class="btn" href="#order">Order Now</a>
+        </article>
+
+        <article class="card" aria-labelledby="card5-title">
+          <div class="media"><img src="sandwish.jpg" alt="Fresh sandwich" loading="lazy"></div>
+          <div class="fav" aria-hidden="true"><i class="fa-regular fa-heart"></i></div>
+          <h3 id="card5-title">Sandwich</h3>
+          <p>Toasted sandwich with cheese, greens and savory spread.</p>
+          <div class="price">$9.00</div>
+          <div class="meta"><i class="fa-solid fa-star"></i> 4.3</div>
+          <a class="btn" href="#order">Order Now</a>
+        </article>
+
+        <article class="card" aria-labelledby="card6-title">
+          <div class="media"><img src="jollof rice.jpg" alt="Jollof rice with salad" loading="lazy"></div>
+          <div class="fav" aria-hidden="true"><i class="fa-regular fa-heart"></i></div>
+          <h3 id="card6-title">Jollof Rice</h3>
+          <p>Spicy, smoky jollof rice cooked with tomatoes and perfectly seasoned.</p>
+          <div class="price">$15.00</div>
+          <div class="meta"><i class="fa-solid fa-star"></i> 4.6</div>
+          <a class="btn" href="#order">Order Now</a>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="review" class="container reviews">
+      <div class="section-title">
+        <h2>Customer <span>Review</span></h2>
+        <p style="color:var(--muted);margin-top:8px">What our customers say about us</p>
+      </div>
+
+      <div class="review-grid">
+        <aside class="review-card" role="article" aria-label="Review from Harry Williams">
+          <img src="profile1.jpg" alt="Harry Williams" loading="lazy">
+          <h4>Harry Williams</h4>
+          <div class="stars">★★★★★</div>
+          <p>Delicious food and fast service. The flavors were authentic and I will definitely order again.</p>
+        </aside>
+
+        <aside class="review-card" role="article" aria-label="Review from Adams Joe">
+          <img src="profile2.jpg" alt="Adams Joe" loading="lazy">
+          <h4>Adams Joe</h4>
+          <div class="stars">★★★★☆</div>
+          <p>Great quality and presentation. Customer service is friendly and helpful.</p>
+        </aside>
+
+        <aside class="review-card" role="article" aria-label="Review from Alex Lucia">
+          <img src="profile3.jpg" alt="Alex Lucia" loading="lazy">
+          <h4>Alex Lucia</h4>
+          <div class="stars">★★★★★</div>
+          <p>Loved the jollof rice — perfectly seasoned. The delivery was quick too!</p>
+        </aside>
+        <aside class="review-card" role="article" aria-label="Review from Adams Joe">
+          <img src="profile4.jpg" alt="Adams Joe" loading="lazy">
+          <h4>Michelle Trump</h4>
+          <div class="stars">★★★★☆</div>
+          <p>The shawarma wrap was packed with flavor. Will be ordering more for sure!</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="order" class="container order">
+      <div class="order-image" aria-hidden="true">
+        <img src="vegetable rice.jpg" alt="Vegetable rice" loading="lazy">
+      </div>
+
+      <form class="order-form" action="#" method="post" aria-label="Order form">
+        <h3 style="margin-top:0;color:var(--accent)">Place Your Order</h3>
+
+        <div class="row">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your full name" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="+234 800 000 0000" required>
+          </div>
+          <div>
+            <label for="quantity">Quantity</label>
+            <input id="quantity" name="quantity" type="number" min="1" value="1" required>
+          </div>
+        </div>
+
+        <div>
+          <label for="item">Your Order</label>
+          <input id="item" name="item" type="text" placeholder="Food name (e.g. Jollof Rice)" required>
+        </div>
+
+        <div>
+          <label for="address">Delivery Address</label>
+          <textarea id="address" name="address" rows="3" placeholder="Street, City, State" required></textarea>
+        </div>
+
+        <button class="submit" type="submit" style="border:0;background:var(--accent);padding:10px 16px;border-radius:10px;margin-top:8px">Order Now</button>
+      </form>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p style="margin:0">© <strong>Ajox-hawi</strong> — Fresh food, made with love. &nbsp; • &nbsp; Built with care.</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
